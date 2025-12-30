@@ -110,6 +110,17 @@ body {
     overflow: hidden;
 }
 
+/* Global Animation Background */
+.global-animation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: all;
+}
+
 /* Particles Canvas */
 #particles-canvas,
 #network-canvas {
@@ -118,14 +129,26 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
+    pointer-events: all;
 }
 
 #network-canvas {
-    z-index: 0;
+    z-index: 1;
 }
 
 #particles-canvas {
-    z-index: 1;
+    z-index: 2;
+}
+
+/* Ensure all sections and content are above the animations and clickable */
+section {
+    position: relative;
+    z-index: 10;
+}
+
+nav {
+    position: relative;
+    z-index: 100;
 }
 
 /* Floating Shapes for Live Wall */
@@ -727,9 +750,31 @@ section {
 /* About Section */
 .about-content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: auto 1fr auto;
+    gap: 3rem;
     align-items: center;
+}
+
+.about-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.ai-brain-image {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(0, 217, 255, 0.5);
+    filter: drop-shadow(0 0 30px rgba(0, 217, 255, 0.6));
+    animation: floatBrain 6s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.ai-brain-image:hover {
+    transform: scale(1.05) rotateY(5deg);
 }
 
 .about-text {
@@ -737,15 +782,35 @@ section {
     color: var(--text-secondary);
 }
 
-.about-paragraph {
-    margin-bottom: 1.5rem;
-    line-height: 1.8;
-}
-
 .about-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+@keyframes floatBrain {
+    0%, 100% {
+        transform: translateY(0px) rotateZ(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotateZ(2deg);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 30px rgba(0, 217, 255, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 50px rgba(0, 217, 255, 1));
+    }
+}
+
+.about-paragraph {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
 }
 
 .stat-card {
@@ -853,6 +918,36 @@ section {
     justify-content: center;
     margin-bottom: 1.5rem;
     transition: all 0.3s ease;
+}
+
+.project-image-photo {
+    position: relative;
+    height: 200px;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.project-image-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.project-image-photo .project-image {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0;
+}
+
+.project-card:hover .project-image-photo img {
+    transform: scale(1.05);
 }
 
 .project-card:hover .project-image {
@@ -1372,6 +1467,17 @@ section {
 
     .about-content {
         grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .ai-brain-image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .about-stats {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 
     .contact-content {

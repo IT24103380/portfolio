@@ -23,13 +23,17 @@
     </div>
 </nav>
 
-<!-- Hero Section with Animated Live Wall -->
-<section id="home" class="hero-section">
+<!-- Global Animated Background (Behind All Sections) -->
+<div class="global-animation-container">
     <!-- 3D Geometric Network Canvas (Background layer) -->
     <canvas id="network-canvas"></canvas>
 
     <!-- Particle Animation Canvas (Top layer) -->
     <canvas id="particles-canvas"></canvas>
+</div>
+
+<!-- Hero Section with Animated Live Wall -->
+<section id="home" class="hero-section">
 
     <!-- Floating Shapes Background -->
     <div class="floating-shapes">
@@ -84,9 +88,9 @@
                 THAWEESHA<br>
                 <span class="highlight">KHD</span>
             </h1>
-            <p class="hero-subtitle">Aspiring ML Engineer | Data Scientist</p>
+            <p class="hero-subtitle">Data Science Undergraduate</p>
             <p class="hero-description">
-                Undergraduate at SLIIT specializing in AI & Machine Learning. Passionate about<br>
+                Undergraduate at SLIIT specializing in Data Science. Passionate about<br>
                 building intelligent, real-world solutions.
             </p>
             <a href="#contact" class="cta-button">Contact Me</a>
@@ -115,6 +119,11 @@
             <h2 class="section-title">ABOUT ME</h2>
         </div>
         <div class="about-content">
+            <div class="about-visual">
+                <img src="assets/images/ai-data-science.jpg"
+                     alt="AI Data Science"
+                     class="ai-brain-image">
+            </div>
             <div class="about-text">
                 <p class="about-paragraph">
                     I am <strong>Thaweesha Nirmani</strong>, a Data Science undergraduate at SLIIT
@@ -131,7 +140,7 @@
             </div>
             <div class="about-stats">
                 <div class="stat-card">
-                    <div class="stat-number" data-target="5">5+</div>
+                    <div class="stat-number" data-target="7">7+</div>
                     <div class="stat-label">ML Projects</div>
                 </div>
                 <div class="stat-card">
@@ -159,8 +168,13 @@
         </div>
         <div class="projects-grid">
             <div class="project-card">
-                <div class="project-image">
-                    <div class="project-icon">💰</div>
+                <div class="project-image-photo">
+                    <img src="assets/images/projects/loan-prediction.jpg"
+                         alt="Loan Default Prediction"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-image">
+                        <div class="project-icon">💰</div>
+                    </div>
                 </div>
                 <div class="project-tag">MACHINE LEARNING</div>
                 <h3 class="project-title">LOAN DEFAULT PREDICTION</h3>
@@ -177,8 +191,13 @@
             </div>
 
             <div class="project-card">
-                <div class="project-image">
-                    <div class="project-icon">🎓</div>
+                <div class="project-image-photo">
+                    <img src="assets/images/projects/student-performance.jpg"
+                         alt="Student Performance Prediction"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-image">
+                        <div class="project-icon">🎓</div>
+                    </div>
                 </div>
                 <div class="project-tag">DATA ANALYSIS</div>
                 <h3 class="project-title">STUDENT PERFORMANCE PREDICTION</h3>
@@ -195,8 +214,13 @@
             </div>
 
             <div class="project-card">
-                <div class="project-image">
-                    <div class="project-icon">💬</div>
+                <div class="project-image-photo">
+                    <img src="assets/images/projects/sentiment-analysis.jpg"
+                         alt="Twitter Sentiment Analysis"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-image">
+                        <div class="project-icon">💬</div>
+                    </div>
                 </div>
                 <div class="project-tag">NLP</div>
                 <h3 class="project-title">TWITTER SENTIMENT ANALYSIS</h3>
@@ -213,8 +237,13 @@
             </div>
 
             <div class="project-card">
-                <div class="project-image">
-                    <div class="project-icon">🖼️</div>
+                <div class="project-image-photo">
+                    <img src="assets/images/projects/image-classification.jpg"
+                         alt="Image Classification"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-image">
+                        <div class="project-icon">🖼️</div>
+                    </div>
                 </div>
                 <div class="project-tag">COMPUTER VISION</div>
                 <h3 class="project-title">IMAGE CLASSIFICATION</h3>
@@ -231,8 +260,13 @@
             </div>
 
             <div class="project-card">
-                <div class="project-image">
-                    <div class="project-icon">🌐</div>
+                <div class="project-image-photo">
+                    <img src="assets/images/projects/ml-deployment.jpg"
+                         alt="ML Model Deployment"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-image">
+                        <div class="project-icon">🌐</div>
+                    </div>
                 </div>
                 <div class="project-tag">DEPLOYMENT</div>
                 <h3 class="project-title">ML MODEL DEPLOYMENT</h3>
@@ -244,6 +278,54 @@
                     <span class="tech-tag">Flask</span>
                     <span class="tech-tag">Python</span>
                     <span class="tech-tag">HTML/CSS</span>
+                </div>
+                <a href="#" class="project-link">View Project →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image-photo">
+                    <img src="assets/images/projects/bike-rental-website.jpg"
+                         alt="Bike Rental and Ride Sharing Website"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-image">
+                        <div class="project-icon">🚴</div>
+                    </div>
+                </div>
+                <div class="project-tag">WEB DESIGN</div>
+                <h3 class="project-title">BIKE RENTAL & RIDE SHARING WEBSITE</h3>
+                <p class="project-description">
+                    Modern bike rental and ride-sharing platform with user-friendly interface.
+                    Features real-time booking system and responsive design.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+                <a href="#" class="project-link">View Project →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image-photo">
+                    <img src="assets/images/projects/apartment-sales-system.jpg"
+                         alt="Apartment Sales System"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-image">
+                        <div class="project-icon">🏢</div>
+                    </div>
+                </div>
+                <div class="project-tag">WEB DESIGN</div>
+                <h3 class="project-title">APARTMENT SALES SYSTEM</h3>
+                <p class="project-description">
+                    Comprehensive apartment sales and management system with modern interface.
+                    Includes property listings, search filters, and inquiry management.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
                 </div>
                 <a href="#" class="project-link">View Project →</a>
             </div>
@@ -481,15 +563,13 @@
 <!-- Footer -->
 <footer class="footer">
     <div class="container">
-        <p>&copy; 2025 Thaweesha Nirmani. All rights reserved.</p>
+        <p>&copy; 2026 Thaweesha Nirmani. All rights reserved.</p>
     </div>
 </footer>
 
-<!-- Load 3D Network First -->
+<!-- Load Scripts -->
 <script src="js/3d-network.js"></script>
-<!-- Then Particles -->
 <script src="js/particles.js"></script>
-<!-- Finally Main JS -->
 <script src="js/main.js"></script>
 </body>
 </html>
